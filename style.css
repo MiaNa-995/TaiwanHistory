@@ -1,0 +1,651 @@
+:root {
+    --bg-color: #0b0d10;
+    --panel-bg: #161b22;
+    --border-color: #21262d;
+    --text-main: #c9d1d9;
+    --text-muted: #8b949e;
+    --accent-primary: #ffffff;
+    --accent-danger: #ffffff;
+    --nav-bg: #0d1117;
+    --menu-bg: #1f242c;
+    --card-tag-bg: rgba(56, 139, 253, 0.15);
+    --card-tag-text: #ffffff;
+    --btn-text: #000000;
+}
+
+/* 亮色主題變數 */
+[data-theme="light"] {
+    --bg-color: #f6f8fa;
+    --panel-bg: #ffffff;
+    --border-color: #d0d7de;
+    --text-main: #24292f;
+    --text-muted: #57606a;
+    --accent-primary: #000000;
+    --accent-danger: #000000;
+    --nav-bg: #24292f;
+    --menu-bg: #ffffff;
+    --card-tag-bg: rgba(9, 105, 218, 0.1);
+    --card-tag-text: #ffffff;
+    --btn-text: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+/* --- 頂部導覽列 --- */
+.navbar {
+    background-color: var(--nav-bg);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-right: 32px;
+    color: #ffffff;
+    user-select: none;
+}
+
+.brand-icon {
+    display: inline-block;
+    width: 16px;
+    height: 12px;
+    border-top: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    position: relative;
+}
+.brand-icon::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 2px;
+    background: #fff;
+    top: 3px;
+}
+
+.nav-tabs {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.nav-item {
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    position: relative;
+    user-select: none;
+}
+[data-theme="light"] .nav-item {
+    color: #8c959f;
+}
+
+.nav-item:hover {
+    color: #ffffff;
+}
+
+.nav-item.active {
+    background-color: #ffffff;
+    color: #0b0d10;
+    font-weight: 600;
+}
+
+.btn-add-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    font-weight: 400;
+    transition: all 0.2s;
+    user-select: none;
+    margin-left: 4px;
+}
+
+.btn-add-tab:hover {
+    background: #21262d;
+    color: #ffffff;
+    border-color: var(--text-muted);
+}
+
+.nav-edit-input {
+    background: #21262d;
+    border: 1px solid var(--accent-primary);
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+    width: 110px;
+}
+.nav-item.active .nav-edit-input {
+    background: #f0f0f0;
+    color: #000;
+    border: 1px solid #ccc;
+}
+
+/* --- 右鍵彈出選單 --- */
+.context-menu {
+    display: none;
+    position: absolute;
+    background-color: var(--menu-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    padding: 4px 0;
+    min-width: 130px;
+}
+
+.context-menu-item {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    color: var(--accent-danger);
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.context-menu-item:hover {
+    background-color: rgba(248, 81, 73, 0.15);
+}
+
+/* --- 主版面配置 --- */
+.main-container {
+    max-width: 1400px;
+    margin: 2rem 0 2rem 0;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 40px;
+}
+
+@media (max-width: 950px) {
+    .main-container { 
+        grid-template-columns: 1fr; 
+        gap: 30px;
+    }
+}
+
+/* --- 左側控制面板 --- */
+.admin-panel {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    height: fit-content;
+    position: sticky;
+    top: 20px;
+    z-index: 10;
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    border-left: 3px solid var(--accent-primary);
+    padding-left: 8px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.form-control {
+    width: 100%;
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: var(--accent-primary);
+}
+
+textarea.form-control {
+    resize: none;
+    overflow-y: hidden;
+    min-height: 90px;
+}
+
+.date-input-container {
+    display: flex;
+    gap: 6px;
+}
+
+.toggle-link {
+    font-size: 0.75rem;
+    color: var(--accent-primary);
+    cursor: pointer;
+    text-decoration: none;
+    user-select: none;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.btn:hover { opacity: 0.9; }
+.btn-primary { background-color: var(--accent-primary); color: var(--btn-text); }
+.btn-danger { background-color: transparent; border-color: var(--accent-danger); color: var(--accent-danger); }
+.btn-danger:hover { background-color: rgba(248, 81, 73, 0.1); }
+/* 修改亮色模式下按鈕 hover 的行為 */
+[data-theme="light"] .btn-secondary:hover {
+    background-color: var(--nav-bg); /* 將背景改為深灰色 */
+    color: #ffffff;                 /* 將文字強制改為白色 */
+}
+.backup-section {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px dashed var(--border-color);
+}
+.backup-btn-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+/* --- 右側時間軸區塊 --- */
+.timeline-section {
+    padding: 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.timeline-toolbar {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.page-title-display {
+    font-size: 1.5rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.search-box {
+    flex-grow: 1;
+    min-width: 200px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.btn-sort {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.tag-cloud {
+    width: 100%;
+    max-width: 900px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 25px;
+}
+
+.cloud-tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+.cloud-tag:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-main);
+}
+.cloud-tag.active {
+    background-color: var(--accent-primary);
+    color: #000;
+    border-color: var(--accent-primary);
+}
+[data-theme="light"] .cloud-tag.active {
+    color: #fff;
+}
+
+.timeline {
+    position: relative;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--border-color);
+}
+
+.timeline-empty {
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 20px 15px;
+    text-align: left;
+    width: 100%;
+    margin-left: 45px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 24px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding-left: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0px;
+    top: 26px; 
+    width: 12px;
+    height: 12px;
+    background-color: var(--accent-primary); 
+    border: 2px solid var(--panel-bg); 
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+.card {
+    background-color: var(--panel-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 16px 20px;
+    width: 100%;
+    max-width: 750px; 
+    margin-left: 24px;
+    position: relative;
+    cursor: pointer;
+}
+.card.editing {
+    outline: 2px solid rgba(139, 148, 158, 0.85);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px rgba(139, 148, 158, 0.25);
+    cursor: default;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 18px;
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-right: 8px solid var(--panel-bg);
+    z-index: 1;
+}
+.card::after {
+    content: '';
+    position: absolute;
+    left: -9px;
+    top: 18px;
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-right: 8px solid var(--border-color);
+    z-index: 0;
+}
+
+.card-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.card-time {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    background: rgba(88, 166, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.card-page-badge {
+    font-size: 0.75rem;
+    font-weight: 600;
+    background-color: var(--border-color);
+    color: var(--text-main);
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.card-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.action-link {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-decoration: none;
+}
+.action-link:hover { color: var(--text-main); }
+.action-link.delete:hover { color: var(--accent-danger); }
+
+.card-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.card-desc {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    white-space: pre-wrap;
+    margin-bottom: 8px;
+}
+
+.card-desc a {
+    color: var(--accent-primary);
+    text-decoration: none;
+}
+.card-desc a:hover { text-decoration: underline; }
+
+.card-desc.collapsed {
+    display: -webkit-box;
+    display: -moz-box;
+    display: box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    line-clamp: 3;
+    overflow: hidden;
+    max-height: calc(1.5em * 3);
+    white-space: normal;
+}
+
+.collapse-toggle {
+    font-size: 0.85rem;
+    color: var(--accent-primary);
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+/* 1. 一致性的「結構樣式」（所有模式共用） */
+.card-item-tag {
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 500;
+    display: inline-block; /* 確保外觀一致 */
+    margin-right: 4px;     /* 確保標籤間距一致 */
+}
+
+/* 2. 深色模式下的「顏色樣式」 */
+[data-theme="dark"] .card-item-tag {
+    background-color: rgba(56, 139, 253, 0.15) !important;
+    color: #ffffff !important;
+}
+
+/* 3. 亮色模式下的「顏色樣式」 */
+[data-theme="light"] .card-item-tag {
+    background-color: rgba(9, 105, 218, 0.1) !important;
+    color: #000000 !important; /* 我將這裡改為深藍色，保證在亮色背景下清晰且與整體風格一致 */
+}
+
+@media (max-width: 950px) {
+    .card { margin-left: 20px; }
+    .timeline-toolbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .search-box { width: 100%; }
+}
+
+/* --- 徹底控制日期輸入框顏色 --- */
+
+/* 刪除所有之前針對日期框的特殊設定，改用這組： */
+
+/* 1. 亮色模式：強制日期框背景為白色，文字為黑色 (文字原本是黑色的) */
+[data-theme="light"] input[type="date"] {
+    background-color: #ffffff !important;
+    color: #000000 !important; /* 強制黑字 */
+    border: 1px solid var(--border-color) !important;
+}
+
+/* 2. 深色模式：強制日期框背景為深色，文字為白色 (文字原本是白色的) */
+[data-theme="dark"] input[type="date"] {
+    background-color: #000000 !important;
+    color: #ffffff !important; /* 強制白字 */
+    border: 1px solid var(--border-color) !important;
+}
+
+/* 強制控制日期輸入框在不同主題下的顏色 */
+
+/* 亮色模式：強制背景為白色，文字與邊框為深色 */
+[data-theme="light"] input[type="date"] {
+    background-color: #ffffff !important;
+    color: #24292f !important;
+    border: 1px solid #d0d7de !important;
+}
+
+/* 深色模式：強制背景為深色，文字為淺色 */
+[data-theme="dark"] input[type="date"] {
+    background-color: #0b0d10 !important;
+    color: #c9d1d9 !important;
+    border: 1px solid #21262d !important;
+}
+
+/* 修正日期選擇圖示的顏色 (讓圖示配合深淺模式反轉) */
+[data-theme="light"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0);
+}
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* 新增：拖曳時的視覺效果 */
+.nav-item[draggable="true"] {
+    cursor: grab;
+}
+.nav-item.dragging {
+    opacity: 0.5;
+    background-color: var(--accent-primary);
+}

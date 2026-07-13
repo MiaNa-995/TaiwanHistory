@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣歷史</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="brand">
+                <span class="brand-icon"></span>
+                Pages
+            </div>
+            <div class="nav-tabs" id="navTabsContainer"></div>
+        </div>
+        
+        <button class="btn btn-secondary" style="width: auto; padding: 6px 12px; font-size: 0.85rem;" onclick="toggleTheme()" id="themeToggleBtn">☀️ 切換亮色模式</button>
+
+        <div id="customContextMenu" class="context-menu">
+            <div class="context-menu-item" id="menuDeleteAction">
+                <span>刪除此版面</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        
+        <aside class="admin-panel">
+            <button class="btn btn-secondary" style="padding: 6px;" onclick="document.getElementById('importExcelFile').click()">📊 匯入 Excel</button>
+
+            <input type="file" id="importExcelFile" style="display: none;" accept=".xlsx, .xls, .csv" onchange="importExcelData(event)">
+            <div class="panel-title" id="panelActionTitle">新增時間軸事件</div>
+            <input type="hidden" id="editIndex" value="">
+            
+            <div class="form-group">
+                <label>
+                    <span>日期 / 時間</span>
+                    <span class="toggle-link" onclick="toggleDateInputMode()" id="dateModeToggle">切換為文字輸入</span>
+                </label>
+                <div id="dateInputWrapper">
+                    <input type="date" id="eventTime" class="form-control" oninput="saveDraft()">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="eventTitle">事件標題</label>
+                <input type="text" id="eventTitle" class="form-control" placeholder="請輸入事件核心名稱" oninput="saveDraft()">
+            </div>
+            
+            <div class="form-group">
+                <label for="eventDesc">詳細描述 (支援網址連結)</label>
+                <textarea id="eventDesc" class="form-control" placeholder="請輸入詳細內容說明..." oninput="saveDraft(); autoResize(this)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="eventTags">標籤 (以逗號或空白隔開)</label>
+                <input type="text" id="eventTags" class="form-control" placeholder="例如：政治, 外交, 重要事件" oninput="saveDraft()">
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="saveEvent()" id="saveBtn">儲存事件</button>
+                <button class="btn btn-danger" onclick="clearAllEvents()">⚠️ 一鍵刪除本頁所有事件</button>
+            </div>
+
+            <div class="backup-section">
+                <div class="panel-title" style="font-size: 0.95rem; margin-bottom: 8px;">系統備份與移轉</div>
+                <div class="backup-btn-grid">
+                    <button class="btn btn-secondary" style="padding: 6px;" onclick="exportData()">💾 匯出備份</button>
+                    <button class="btn btn-secondary" style="padding: 6px;" onclick="document.getElementById('importFile').click()">📂 匯入還原</button>
+                </div>
+                <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(event)">
+            </div>
+        </aside>
+
+        <main class="timeline-section">
+            <div class="timeline-toolbar">
+                <div class="page-title-display" id="currentPageTitle">Startpage</div>
+                <input type="text" id="searchKeyword" class="form-control search-box" placeholder="🔍 搜尋標題、內容或標籤..." oninput="renderTimeline()">
+                
+                <label class="checkbox-label">
+                    <input type="checkbox" id="globalSearchCheck" onchange="onGlobalSearchToggle()"> 跨分頁全局搜尋
+                </label>
+                
+                <button class="btn btn-secondary btn-sort" id="sortBtn" onclick="toggleSortOrder()">排序：從舊到新 ⇅</button>
+            </div>
+
+            <div class="tag-cloud" id="tagCloudContainer"></div>
+            
+            <div class="timeline" id="timelineContainer"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
